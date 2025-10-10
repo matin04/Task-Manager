@@ -61,6 +61,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'myapp',
     'drf_yasg',
+    'rest_framework_simplejwt'
 ]
 
 MIDDLEWARE = [

@@ -85,11 +85,11 @@ class Comment(models.Model):
 
 class Team_membership(models.Model):
     STATUS_CHOICES = [('pending', 'Pending'), ('accepted','Accepted')]
-    user_id = models.ForeignKey(User, on_delete=models.CASCADE)
+    user_id = models.ForeignKey(User, on_delete=models.CASCADE,  related_name='team_memberships')
     team_id = models.ForeignKey(Team, on_delete=models.CASCADE)
     role_id = models.ForeignKey(Roles, on_delete=models.CASCADE)
     status = models.CharField( max_length=50, choices=STATUS_CHOICES, default='pending')
-    invited_by = models.ForeignKey(User, on_delete=models.CASCADE)
+    invited_by = models.ForeignKey(User, on_delete=models.CASCADE, related_name='invitations_sent')
     invited_at = models.DateTimeField( auto_now_add=True)
     joined_at = models.DateTimeField( auto_now_add=True)
     left_at = models.DateTimeField( auto_now_add=True)
